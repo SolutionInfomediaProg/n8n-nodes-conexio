@@ -1,0 +1,48 @@
+# Publishes the package to npm with a provenance statement, from GitHub only.
+#
+# - A version tag (1.0.1) publishes through npm Trusted Publishing: no secret.
+#   npmjs.com, package settings, Trusted Publisher: this repository, workflow
+#   "publish.yml", with "npm publish" allowed.
+# - The very first version cannot use Trusted Publishing, because the package does
+#   not exist yet. Run this workflow by hand once: it stages the version with a
+#   stage-only token (secret NPM_STAGE_TOKEN). A maintainer then approves it on
+#   npmjs.com, and the secret is deleted.
+
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm test
+      - name: Check that the tag is the package version
+        if: github.event_name == 'push'
+        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./package.json').version")"
+      - name: Publish (Trusted Publishing)
+        if: github.event_name == 'push'
+        run: npm run release
+      - name: Stage the first version
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npm run lint
+          npm stage publish
+        env:
+          RELEASE_MODE: 'true'
+          NPM_CONFIG_PROVENANCE: 'true'
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}

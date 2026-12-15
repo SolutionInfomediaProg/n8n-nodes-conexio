@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-conexio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "n8n community node for Conexio: connect Acomba accounting software, and other accounting and ERP systems, to your workflows",
+  "license": "MIT",
+  "homepage": "https://conexio.dev/?utm_source=n8n&utm_medium=connector&mtm_group=automates&mtm_placement=n8n-package",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SolutionInfomediaProg/n8n-nodes-conexio.git"
+  },
+  "bugs": {
+    "email": "supportprogweb@solutioninfomedia.com"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "conexio",
+    "acomba",
+    "accounting",
+    "erp"
+  ],
+  "author": {
+    "name": "Solution Infomedia",
+    "email": "operations@solutioninfomedia.com"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ConexioApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Conexio/Conexio.node.js",
+      "dist/nodes/Conexio/ConexioTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.5.5",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
