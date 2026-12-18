@@ -1,7 +1,6 @@
 {
   "name": "n8n-nodes-conexio",
   "version": "1.0.0",
-  "private": true,
   "description": "n8n community node for Conexio: connect Acomba accounting software, and other accounting and ERP systems, to your workflows",
   "license": "MIT",
   "homepage": "https://conexio.dev/?utm_source=n8n&utm_medium=connector&mtm_group=automates&mtm_placement=n8n-package",
