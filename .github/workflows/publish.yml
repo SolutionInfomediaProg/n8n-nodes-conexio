@@ -41,7 +41,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: |
           npm run lint
-          npm stage publish
+          npm stage publish --access public
         env:
           RELEASE_MODE: 'true'
           NPM_CONFIG_PROVENANCE: 'true'
